@@ -71,7 +71,10 @@ jobs:
           echo 'GYP_MSVS_VERSION=2015' >> $Env:GITHUB_ENV
           echo 'GYP_MSVS_OVERRIDE_PATH=C:\\Dummy' >> $Env:GITHUB_ENV
       - name: Set version
-        run: npm version --no-git-tag-version ${{ needs.verify.outputs.new-release-version }}
+        shell: bash
+        env:
+          RELEASE_VERSION: ${{ needs.verify.outputs.new-release-version }}
+        run: npm version --no-git-tag-version "$RELEASE_VERSION"
       - name: "Build"
         run: npm run build && npm run prebuilds
       - name: "Test"
